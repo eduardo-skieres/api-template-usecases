@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="2.0.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../ApiTemplate.Api/ApiTemplate.Api.csproj" />
+    <ProjectReference Include="../ApiTemplate.Borders/ApiTemplate.Borders.csproj" />
+    <ProjectReference Include="../ApiTemplate.Repositories/ApiTemplate.Repositories.csproj" />
+    <ProjectReference Include="../ApiTemplate.UseCases/ApiTemplate.UseCases.csproj" />
+    <ProjectReference Include="../Meta.Localization/Meta.Localization.csproj" />
+  </ItemGroup>
+
+</Project>

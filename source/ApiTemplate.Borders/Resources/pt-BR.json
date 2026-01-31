@@ -1,0 +1,5 @@
+{
+    "required_field": "Campo requerido",
+    "the_length_must_be_at_least_n_characters": "O comprimento deve ter pelo menos {0} caracteres",
+    "the_length_must_be_less_than_or_equal_to_n_characters": "O comprimento deve menor ou igual à {0} caracteres"
+}

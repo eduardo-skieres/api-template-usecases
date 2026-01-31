@@ -1,0 +1,165 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "migrationName",
+            "type": "promptString",
+            "description": "Migration name"
+        }
+    ],
+    "tasks": [
+        {
+            "label": "build",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/ApiTemplate.sln",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary;ForceNoAlign"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "restore",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "restore",
+                "${workspaceFolder}/ApiTemplate.sln",
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "clean",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "clean",
+                "${workspaceFolder}/ApiTemplate.sln",
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "publish",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "publish",
+                "${workspaceFolder}/ApiTemplate.sln",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary;ForceNoAlign"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "watch",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "watch",
+                "run",
+                "--project",
+                "${workspaceFolder}/ApiTemplate.sln"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "analyze",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "roslynator",
+                "analyze"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "analyze:fix",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "roslynator",
+                "fix"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "test",
+            "command": "dotnet",
+            "type": "process",
+            "dependsOn": [
+                "clean-test"
+            ],
+            "args": [
+                "test",
+                "--collect:\"XPlat Code Coverage\"",
+                "--settings=coverlet.runsettings"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "generate-report",
+            "command": "dotnet",
+            "type": "process",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "test"
+            ],
+            "args": [
+                "reportgenerator",
+                "-reports:\"source/ApiTemplate.Tests/TestResults/*/coverage.opencover.xml\"",
+                "-targetdir:\".coverage\"",
+                "-reporttypes:Html"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "coverage",
+            "windows": {
+                "command": "Invoke-Item ./.coverage/index.html"
+            },
+            "type": "shell",
+            "dependsOn": [
+                "generate-report"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "migrations:add",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "ef",
+                "migrations",
+                "add",
+                "${input:migrationName}",
+                "--project",
+                "${workspaceFolder}/source/ApiTemplate.Infrastructure/ApiTemplate.Infrastructure.csproj",
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/source/ApiTemplate.Api"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "migrations:update",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "ef",
+                "database",
+                "update",
+                "--project",
+                "${workspaceFolder}/source/ApiTemplate.Infrastructure/ApiTemplate.Infrastructure.csproj",
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/source/ApiTemplate.Api"
+            },
+            "problemMatcher": "$msCompile"
+        },
+    ]
+}
+

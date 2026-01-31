@@ -1,0 +1,5 @@
+{
+    "required_field": "Required field",
+    "the_length_must_be_at_least_n_characters": "The length must be at least {0} characters",
+    "the_length_must_be_less_than_or_equal_to_n_characters": "The length must be less than or equal to {0} characters"
+}

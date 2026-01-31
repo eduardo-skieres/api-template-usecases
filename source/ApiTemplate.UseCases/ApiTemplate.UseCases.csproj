@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../ApiTemplate.Borders/ApiTemplate.Borders.csproj" />
+    <ProjectReference Include="../ApiTemplate.Repositories/ApiTemplate.Repositories.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="./Resources/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
